@@ -172,7 +172,7 @@
 
   function getFilteredUsPorts() {
     const q = geoState.query.trim().toLowerCase();
-    if (!q) return geoState.usPorts;
+    if (!q || q === "us" || q === "usa" || q === "united states") return geoState.usPorts;
     return geoState.usPorts.filter((p) => (p.port_name || "").toLowerCase().includes(q));
   }
 
