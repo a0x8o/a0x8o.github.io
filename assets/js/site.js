@@ -170,6 +170,12 @@
     });
   }
 
+  function getFilteredUsPorts() {
+    const q = geoState.query.trim().toLowerCase();
+    if (!q) return geoState.usPorts;
+    return geoState.usPorts.filter((p) => (p.port_name || "").toLowerCase().includes(q));
+  }
+
   // Pointy-top axial hex binning in degree space
   function computeHexBins(ports, degRadius) {
     const r = degRadius;
@@ -254,9 +260,10 @@
     if (!el1) return;
 
     if (geoState.mode === "us-ports") {
-      const totalTons = geoState.usPorts.reduce((s, p) => s + (p.total || 0), 0);
-      const top = geoState.usPorts[0];
-      el1.textContent = `${geoState.usPorts.length} ports`;
+      const usFiltered = getFilteredUsPorts();
+      const totalTons = usFiltered.reduce((s, p) => s + (p.total || 0), 0);
+      const top = usFiltered[0];
+      el1.textContent = `${usFiltered.length} ports`;
       el2.textContent = `${(totalTons / 1e6).toFixed(1)}M t`;
       el3.textContent = top ? `${(top.total / 1e6).toFixed(1)}M t` : "—";
       el4.textContent = "NTAD US";
@@ -284,11 +291,12 @@
 
     if (!item) {
       if (geoState.mode === "us-ports") {
+        const usFiltered = getFilteredUsPorts();
         box.innerHTML = `
           <h4>U.S. Strategic Seaports</h4>
-          <div class="inspector-meta">Hover or click any port circle to inspect annual import, export, and domestic tonnage.</div>
+          <div class="inspector-meta">${usFiltered.length ? "Hover or click any port circle to inspect annual import, export, and domestic tonnage." : "No U.S. strategic seaports match the current filter."}</div>
           <ul class="port-list">
-            ${geoState.usPorts.slice(0, 6).map((p) => `
+            ${usFiltered.slice(0, 6).map((p) => `
               <li><span>${p.port_name}</span><strong>${(p.total / 1e6).toFixed(1)}M t</strong></li>
             `).join("")}
           </ul>`;
@@ -449,8 +457,9 @@
       }
       updateGeoStats(filtered.length, []);
     } else if (geoState.mode === "us-ports") {
+      const usFiltered = getFilteredUsPorts();
       const maxT = Math.max(1, ...geoState.usPorts.map((p) => p.total || 0));
-      for (const p of geoState.usPorts) {
+      for (const p of usFiltered) {
         const [x, y] = project(p.longitude, p.latitude, w, h);
         const rad = 6 + Math.sqrt((p.total || 0) / maxT) * 20;
         const isSel = geoState.selectedItem?.kind === "us-port" && geoState.selectedItem.data.port_name === p.port_name;
@@ -475,7 +484,7 @@
           ctx.fillText(shortName, lx, ly);
         }
       }
-      updateGeoStats(geoState.usPorts.length, []);
+      updateGeoStats(usFiltered.length, []);
     }
   }
 
@@ -521,7 +530,7 @@
     if (geoState.mode === "us-ports") {
       let best = null;
       let bestPx = 28;
-      for (const p of geoState.usPorts) {
+      for (const p of getFilteredUsPorts()) {
         const [x, y] = project(p.longitude, p.latitude, w, h);
         const d = Math.hypot(x - mx, y - my);
         if (d < bestPx) {
@@ -597,7 +606,10 @@
     if (sizeSel) {
       sizeSel.addEventListener("change", () => {
         geoState.sizeFilter = sizeSel.value;
+        geoState.selectedItem = null;
+        geoState.hoveredItem = null;
         renderGeo();
+        renderInspector(null);
       });
     }
 
@@ -605,7 +617,10 @@
     if (searchInput) {
       searchInput.addEventListener("input", () => {
         geoState.query = searchInput.value;
+        geoState.selectedItem = null;
+        geoState.hoveredItem = null;
         renderGeo();
+        renderInspector(null);
       });
     }
 
