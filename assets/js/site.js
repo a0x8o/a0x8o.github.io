@@ -669,31 +669,48 @@
       renderGeo();
     });
 
-    canvas.addEventListener("mousedown", (e) => {
+    let activePointerId = null;
+    let movedDuringDrag = false;
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      activePointerId = e.pointerId;
+      movedDuringDrag = false;
       geoState.dragging = true;
       geoState.dragStartX = e.clientX;
       geoState.dragStartY = e.clientY;
       geoState.dragLon = geoState.centerLon;
       geoState.dragLat = geoState.centerLat;
       canvas.style.cursor = "grabbing";
-    });
-
-    window.addEventListener("mouseup", () => {
-      if (geoState.dragging) {
-        geoState.dragging = false;
-        canvas.style.cursor = "crosshair";
+      if (canvas.setPointerCapture) {
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
       }
     });
 
-    canvas.addEventListener("mousemove", (e) => {
-      if (geoState.dragging) {
+    function endDrag(e) {
+      if (geoState.dragging && (activePointerId === null || e.pointerId === activePointerId)) {
+        geoState.dragging = false;
+        activePointerId = null;
+        canvas.style.cursor = "crosshair";
+      }
+    }
+
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (geoState.dragging && e.pointerId === activePointerId) {
+        const dx = e.clientX - geoState.dragStartX;
+        const dy = e.clientY - geoState.dragStartY;
+        if (Math.hypot(dx, dy) > 4) movedDuringDrag = true;
         const w = canvas.getBoundingClientRect().width;
         const scale = (w / 360) * geoState.zoom;
-        geoState.centerLon = geoState.dragLon - (e.clientX - geoState.dragStartX) / scale;
-        geoState.centerLat = Math.max(-70, Math.min(75, geoState.dragLat + (e.clientY - geoState.dragStartY) / (scale * 1.12)));
+        geoState.centerLon = geoState.dragLon - dx / scale;
+        geoState.centerLat = Math.max(-70, Math.min(75, geoState.dragLat + dy / (scale * 1.12)));
         renderGeo();
         return;
       }
+      if (e.pointerType !== "mouse") return;
       const hit = hitTestGeo(e.clientX, e.clientY);
       geoState.hoveredItem = hit;
       renderGeo();
@@ -702,6 +719,10 @@
     });
 
     canvas.addEventListener("click", (e) => {
+      if (movedDuringDrag) {
+        movedDuringDrag = false;
+        return;
+      }
       const hit = hitTestGeo(e.clientX, e.clientY);
       geoState.selectedItem = hit;
       renderGeo();
