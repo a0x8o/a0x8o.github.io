@@ -358,6 +358,10 @@
     }
   }
 
+  function usPortRadius(p, maxT) {
+    return 6 + Math.sqrt((p.total || 0) / maxT) * 20;
+  }
+
   function renderGeo() {
     if (!canvas || !ctx) return;
     resizeCanvas();
@@ -461,7 +465,7 @@
       const maxT = Math.max(1, ...geoState.usPorts.map((p) => p.total || 0));
       for (const p of usFiltered) {
         const [x, y] = project(p.longitude, p.latitude, w, h);
-        const rad = 6 + Math.sqrt((p.total || 0) / maxT) * 20;
+        const rad = usPortRadius(p, maxT);
         const isSel = geoState.selectedItem?.kind === "us-port" && geoState.selectedItem.data.port_name === p.port_name;
         const isHov = geoState.hoveredItem?.kind === "us-port" && geoState.hoveredItem.data.port_name === p.port_name;
         const exportHeavy = (p.exports || 0) >= (p.imports || 0);
@@ -528,13 +532,16 @@
     }
 
     if (geoState.mode === "us-ports") {
+      const usFiltered = getFilteredUsPorts();
+      const maxT = Math.max(1, ...geoState.usPorts.map((p) => p.total || 0));
       let best = null;
-      let bestPx = 28;
-      for (const p of getFilteredUsPorts()) {
+      let bestDist = Infinity;
+      for (const p of usFiltered) {
         const [x, y] = project(p.longitude, p.latitude, w, h);
+        const rad = usPortRadius(p, maxT);
         const d = Math.hypot(x - mx, y - my);
-        if (d < bestPx) {
-          bestPx = d;
+        if (d <= rad && d < bestDist) {
+          bestDist = d;
           best = p;
         }
       }
