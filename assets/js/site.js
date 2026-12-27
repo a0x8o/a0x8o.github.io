@@ -12,16 +12,26 @@
   const themeBtn = document.getElementById("theme-toggle");
   const coordPill = document.getElementById("coord-pill");
 
+  function readStoredTheme() {
+    try {
+      return localStorage.getItem("a0x8o-theme");
+    } catch (_) {
+      return null;
+    }
+  }
+
   function setTheme(theme) {
     root.setAttribute("data-theme", theme);
-    localStorage.setItem("a0x8o-theme", theme);
+    try {
+      localStorage.setItem("a0x8o-theme", theme);
+    } catch (_) {}
     if (themeBtn) {
       themeBtn.textContent = theme === "dark" ? "Paper Mode" : "Dark Atlas";
     }
     if (window.__renderGeo) window.__renderGeo();
   }
 
-  const savedTheme = localStorage.getItem("a0x8o-theme");
+  const savedTheme = readStoredTheme();
   const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   setTheme(savedTheme || (prefersDark ? "dark" : "light"));
 
