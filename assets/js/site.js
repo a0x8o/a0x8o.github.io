@@ -326,16 +326,31 @@
           ${sorted.length > 7 ? `<li style="color:var(--ink-soft);border:none;">+ ${sorted.length - 7} more ports in cell</li>` : ""}
         </ul>`;
     } else if (item.kind === "port") {
-      const p = item.data;
-      box.innerHTML = `
-        <h4>${p[2]}</h4>
-        <div class="inspector-meta">${p[3]} · ${p[1].toFixed(3)}°, ${p[0].toFixed(3)}°</div>
-        <ul class="port-list">
-          <li><span>Harbor Size</span><strong>${HARBOR_LABELS[p[4]] || p[4]}</strong></li>
-          <li><span>Harbor Type</span><strong>${p[5] || "—"}</strong></li>
-          <li><span>Shelter</span><strong>${SHELTER_LABELS[p[6]] || p[6] || "—"}</strong></li>
-          <li><span>Tide Range</span><strong>${p[7]} ft</strong></li>
-        </ul>`;
+      const group = item.coincident && item.coincident.length > 1 ? item.coincident : [item.data];
+      const p = group[0];
+      if (group.length > 1) {
+        box.innerHTML = `
+          <h4>${group.length} Ports at ${p[1].toFixed(3)}°, ${p[0].toFixed(3)}°</h4>
+          <div class="inspector-meta">${p[3]} · Coincident coordinates</div>
+          <ul class="port-list">
+            ${group.map((pt) => `
+              <li>
+                <span><strong>${pt[2]}</strong> (${HARBOR_LABELS[pt[4]] || pt[4]}, ${pt[5] || "—"})</span>
+                <span>Shelter: ${SHELTER_LABELS[pt[6]] || pt[6] || "—"} · ${pt[7]} ft</span>
+              </li>
+            `).join("")}
+          </ul>`;
+      } else {
+        box.innerHTML = `
+          <h4>${p[2]}</h4>
+          <div class="inspector-meta">${p[3]} · ${p[1].toFixed(3)}°, ${p[0].toFixed(3)}°</div>
+          <ul class="port-list">
+            <li><span>Harbor Size</span><strong>${HARBOR_LABELS[p[4]] || p[4]}</strong></li>
+            <li><span>Harbor Type</span><strong>${p[5] || "—"}</strong></li>
+            <li><span>Shelter</span><strong>${SHELTER_LABELS[p[6]] || p[6] || "—"}</strong></li>
+            <li><span>Tide Range</span><strong>${p[7]} ft</strong></li>
+          </ul>`;
+      }
     } else if (item.kind === "us-port") {
       const p = item.data;
       const total = p.total || 1;
@@ -518,9 +533,10 @@
     }
 
     if (geoState.mode === "points") {
+      const filtered = getFilteredWpi();
       let best = null;
       let bestPx = 12;
-      for (const p of getFilteredWpi()) {
+      for (const p of filtered) {
         const [x, y] = project(p[0], p[1], w, h);
         const d = Math.hypot(x - mx, y - my);
         if (d < bestPx) {
@@ -528,7 +544,11 @@
           best = p;
         }
       }
-      return best ? { kind: "port", data: best } : null;
+      if (!best) return null;
+      const coincident = filtered.filter(
+        (p) => Math.abs(p[0] - best[0]) < 1e-4 && Math.abs(p[1] - best[1]) < 1e-4
+      );
+      return { kind: "port", data: best, coincident };
     }
 
     if (geoState.mode === "us-ports") {
