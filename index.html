@@ -1,39 +1,417 @@
----
-layout: default
-title: Home
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex B. (a0x8o) — Geospatial DSML &amp; AI, Distributed Systems &amp; GenAI</title>
+  <meta name="description" content="Alex B. (a0x8o) — Distributed Software Engineer, Data Scientist, and ML Engineer specializing in Geospatial DSML &amp; AI, Lakehouse architecture, and GenAI systems." />
+  <link rel="canonical" href="https://a0x8o.github.io/" />
 
-<div class="posts">
-  {% for post in paginator.posts %}
-  <div class="post">
-    <h1 class="post-title">
-      <a href="{{ post.url }}">
-        {{ post.title }}
+  <meta property="og:title" content="Alex B. (a0x8o) — Geospatial DSML &amp; AI, Distributed Systems &amp; GenAI" />
+  <meta property="og:description" content="los pies en el suelo, y andar por las nubes — Interactive geospatial &amp; lakehouse architecture showcase." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://a0x8o.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@a0x8o" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Alex B.",
+    "alternateName": "a0x8o",
+    "url": "https://a0x8o.github.io/",
+    "sameAs": [
+      "https://github.com/a0x8o",
+      "https://linkedin.com/in/a0x8o",
+      "https://x.com/a0x8o"
+    ],
+    "jobTitle": "Distributed Software Engineer, Data Scientist & ML Engineer"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">◎</span>
+        <span>a0x8o.github.io</span>
       </a>
-    </h1>
 
-    <span class="post-date">{{ post.date | date_to_string }}</span>
-    {% if post.img_excerpt %}
-        <img src="{{ site.url }}/{{post.img_excerpt}}" style="align:center; width:100%;" alt="{{post.img_alt}}">
-    {% endif %}
-    <!--{{ post.content }}-->
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#focus">Focus</a>
+        <a href="#geospatial-lab">Spatial Lab</a>
+        <a href="#architecture-lab">Architectures</a>
+        <a href="#projects">Projects</a>
+        <a href="#notes">Field Notes</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="coord-pill" id="coord-pill" aria-hidden="true">31.90°S · 64.77°W</span>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Dark Atlas</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================================================================
+         HERO
+         =================================================================== -->
+    <section class="hero">
+      <svg class="hero-contours" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="var(--rule)" stroke-width="1">
+          <path d="M-80,380 C180,310 340,460 620,370 C890,280 1120,390 1520,290" />
+          <path d="M-80,320 C210,240 390,410 660,310 C920,210 1150,330 1520,220" />
+          <path d="M-80,260 C230,170 430,340 710,240 C970,150 1180,260 1520,150" />
+          <path d="M-80,200 C250,110 470,270 760,170 C1020,80 1220,190 1520,80" />
+          <path d="M-80,440 C160,380 310,500 580,430 C860,350 1100,450 1520,360" />
+          <ellipse cx="1160" cy="145" rx="220" ry="95" />
+          <ellipse cx="1160" cy="145" rx="150" ry="62" />
+          <ellipse cx="1160" cy="145" rx="82" ry="34" />
+        </g>
+      </svg>
+
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>Distributed Systems · Geospatial DSML &amp; AI · GenAI</span>
+          </div>
+          <h1>Alex B. <em>(a0x8o)</em></h1>
+          <p class="hero-motto">“los pies en el suelo, y andar por las nubes”</p>
+          <p class="hero-lead">
+            Distributed Software Engineer, Data Scientist, and ML Engineer building high-scale accelerators, spatial indexing pipelines, and GenAI inference systems with Apache Spark, Scala, Python, Rust, and C++.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#geospatial-lab">Explore Spatial Lab →</a>
+            <a class="btn btn-secondary" href="#architecture-lab">Inspect Architectures</a>
+            <a class="btn btn-secondary" href="https://github.com/a0x8o" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+
+        <aside class="hero-dossier" aria-label="Profile dossier">
+          <div class="dossier-head">
+            <span>Field Dossier</span>
+            <span>a0x8o // Atlas</span>
+          </div>
+          <dl class="dossier-list">
+            <div class="dossier-row">
+              <dt>Domains</dt>
+              <dd>Public Sector, Financial Services, Media &amp; Entertainment, Telecom, Cybersecurity</dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Core Stack</dt>
+              <dd>Spark / Databricks, Delta Lake, Scala, Python, Rust, C++, PyTorch, MLflow</dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Specialties</dt>
+              <dd>Geospatial DSML &amp; AI (H3, Mosaic, Sedona, GeoMesa, GDAL), Graph Theory, Graph Neural Networks (GNNs), Generative Adversarial Networks (GANs), Distributed DL &amp; LLM Serving</dd>
+            </div>
+            <div class="dossier-row">
+              <dt>Coordinates</dt>
+              <dd>Kota Kahuana &amp; La Cumbrecita</dd>
+            </div>
+          </dl>
+          <div class="social-strip">
+            <a class="social-chip" href="https://github.com/a0x8o" target="_blank" rel="noopener noreferrer">github/a0x8o</a>
+            <a class="social-chip" href="https://linkedin.com/in/a0x8o" target="_blank" rel="noopener noreferrer">linkedin/in/a0x8o</a>
+            <a class="social-chip" href="https://x.com/a0x8o" target="_blank" rel="noopener noreferrer">x/@a0x8o</a>
+            <a class="social-chip" href=".well-known/keybase.txt">keybase.txt</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         01 · FOCUS AREAS
+         =================================================================== -->
+    <section class="section" id="focus">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <div>
+            <h2 class="section-title">Engineering Focus</h2>
+            <p class="section-subtitle">
+              Grounded in distributed data fundamentals while pushing into large-scale spatial analytics, scientific computing, and production GenAI.
+            </p>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-kicker">Pillar I · Cartographic Scale</span>
+            <h3>Geospatial &amp; Scientific Computing</h3>
+            <p>
+              Spatial indexing, H3 hexagonal tessellation, raster/vector ETL, and distributed linear algebra for maritime, demographic, and climate workloads.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Project Mosaic</span>
+              <span class="tag">GeoMesa</span>
+              <span class="tag">GDAL / PROJ</span>
+              <span class="tag">netCDF-C</span>
+              <span class="tag">Elemental C++</span>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-kicker">Pillar II · Data Systems</span>
+            <h3>Distributed Lakehouse &amp; Streaming</h3>
+            <p>
+              Medallion Delta Lake architectures, low-latency Structured Streaming, OCSF security normalization, and multi-resolution context graphs.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Apache Spark</span>
+              <span class="tag">Delta Lake</span>
+              <span class="tag">Flink / Kafka</span>
+              <span class="tag">GraphFrames</span>
+              <span class="tag">Velox</span>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-kicker">Pillar III · Intelligence</span>
+            <h3>GenAI, Distributed DL &amp; Inference</h3>
+            <p>
+              High-throughput LLM serving, KV-cache optimization, Rust/CUDA ML runtimes, semantic NL2SQL agents, and governed MLflow lifecycles.
+            </p>
+            <div class="tag-row">
+              <span class="tag">vLLM</span>
+              <span class="tag">Candle (Rust)</span>
+              <span class="tag">MLflow</span>
+              <span class="tag">Mistral.rs</span>
+              <span class="tag">PyTorch / GNNs</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         02 · INTERACTIVE LAB 01: GEOSPATIAL EXPLORER
+         =================================================================== -->
+    <section class="section" id="geospatial-lab">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <div>
+            <h2 class="section-title">Interactive Spatial-Index Lab</h2>
+            <p class="section-subtitle">
+              Live browser demo powered directly by the World Port Index (3,669 global ports) and NTAD U.S. Strategic Seaports GeoJSON datasets hosted in this repository. Adjust hexagonal resolution to see H3/Mosaic-style spatial aggregation in real time.
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-shell">
+          <div class="lab-toolbar">
+            <div class="segmented" role="tablist" aria-label="Geospatial visualization mode">
+              <button class="seg-btn active" type="button" data-geo-mode="hexbin">Hexbin Index</button>
+              <button class="seg-btn" type="button" data-geo-mode="points">Global Points</button>
+              <button class="seg-btn" type="button" data-geo-mode="us-ports">U.S. Strategic Tonnage</button>
+            </div>
+
+            <div class="lab-controls">
+              <label class="control-group" id="res-control">
+                <span>Grid</span>
+                <input id="geo-res" type="range" min="1" max="4" step="1" value="2" aria-label="Hexbin resolution" />
+                <span id="geo-res-label">H3 ~R2</span>
+              </label>
+
+              <label class="control-group" id="size-control">
+                <span>Harbor</span>
+                <select id="geo-size" aria-label="Filter by harbor size">
+                  <option value="ALL">All sizes</option>
+                  <option value="L">Large (160)</option>
+                  <option value="M">Medium (361)</option>
+                  <option value="S">Small (990)</option>
+                  <option value="V">Very Small (2,153)</option>
+                </select>
+              </label>
+
+              <label class="control-group">
+                <input id="geo-search" type="search" placeholder="Filter port or ISO..." aria-label="Search ports or country code" />
+              </label>
+            </div>
+          </div>
+
+          <div class="geo-body">
+            <div class="geo-stage">
+              <canvas id="geo-canvas" tabindex="0" aria-label="Interactive geospatial port explorer canvas. Use arrow keys to cycle through visible cells or ports."></canvas>
+
+              <div class="geo-zoom-controls">
+                <button class="icon-btn" id="geo-zoom-in" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+                <button class="icon-btn" id="geo-zoom-out" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+                <button class="icon-btn" id="geo-reset" type="button" title="Reset view" aria-label="Reset map view">↺</button>
+              </div>
+
+              <div class="geo-overlay-legend">
+                <span>Low</span>
+                <span class="legend-gradient" aria-hidden="true"></span>
+                <span>High Density</span>
+              </div>
+            </div>
+
+            <aside class="geo-sidebar">
+              <div class="stat-grid">
+                <div class="stat-box">
+                  <div class="stat-label">Records</div>
+                  <div class="stat-value" id="stat-records">—</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-label">Partitions</div>
+                  <div class="stat-value" id="stat-cells">—</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-label">Peak Cell</div>
+                  <div class="stat-value" id="stat-peak">—</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-label">Compression</div>
+                  <div class="stat-value" id="stat-ratio">—</div>
+                </div>
+              </div>
+
+              <div class="inspector-box" id="geo-inspector" aria-live="polite">
+                <h4>Loading datasets…</h4>
+              </div>
+
+              <div class="data-source-note">
+                Sources: <a href="gis/wpi/World_Port_Index.geojson">World_Port_Index.geojson</a> ·
+                <a href="gis/NTAD_Commercial_Strategic_Seaports_2140018384719147799.geojson">NTAD Seaports</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         03 · INTERACTIVE LAB 02: REFERENCE ARCHITECTURE EXPLORER
+         =================================================================== -->
+    <section class="section" id="architecture-lab">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <div>
+            <h2 class="section-title">Reference Architecture Explorer</h2>
+            <p class="section-subtitle">
+              Interactive blueprints for production Geospatial, Cybersecurity, and GenAI Lakehouse pipelines. Click any stage to inspect design tradeoffs, simulate a live record trace, or toggle the original hosted diagram.
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-shell">
+          <div class="lab-toolbar">
+            <div class="segmented" role="tablist" aria-label="Architecture selection">
+              <button class="seg-btn active" type="button" data-arch-key="geo">Geospatial Lakehouse</button>
+              <button class="seg-btn" type="button" data-arch-key="cyber">Cyber Context Graph</button>
+              <button class="seg-btn" type="button" data-arch-key="ocsf">OCSF Streaming</button>
+              <button class="seg-btn" type="button" data-arch-key="genai">GenAI &amp; LLM Stack</button>
+            </div>
+
+            <div class="lab-controls">
+              <button class="btn btn-secondary" id="arch-toggle-orig" type="button" style="padding:0.38rem 0.85rem;font-size:0.78rem;">Original Diagram</button>
+              <button class="btn btn-primary" id="arch-trace-btn" type="button" style="padding:0.38rem 0.9rem;font-size:0.78rem;">Simulate Record Trace ▶</button>
+            </div>
+          </div>
+
+          <div class="arch-body">
+            <div class="arch-canvas-wrap">
+              <div class="arch-svg-frame" id="arch-svg-frame"></div>
+              <div class="arch-original-frame" id="arch-original-frame" style="display:none;"></div>
+              <div class="trace-log" id="arch-trace-log">
+                Ready — click <strong>Simulate Record Trace</strong> to step a live payload through <code>Geospatial Lakehouse (Medallion + H3)</code>.
+              </div>
+            </div>
+
+            <aside class="arch-detail" id="arch-detail"></aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         04 · CURATED PROJECTS & OSS ECOSYSTEM
+         =================================================================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <div>
+            <h2 class="section-title">Selected Work &amp; Open-Source Index</h2>
+            <p class="section-subtitle">
+              A curated view of authored repositories alongside pinned and active open-source ecosystems from <code>github.com/a0x8o</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button class="filter-pill active" type="button" data-proj-filter="all">All (12)</button>
+          <button class="filter-pill" type="button" data-proj-filter="authored">Authored Projects</button>
+          <button class="filter-pill" type="button" data-proj-filter="geospatial">Geospatial &amp; Scientific</button>
+          <button class="filter-pill" type="button" data-proj-filter="lakehouse">Lakehouse &amp; Streaming</button>
+          <button class="filter-pill" type="button" data-proj-filter="genai">GenAI &amp; Inference</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         05 · FIELD NOTES
+         =================================================================== -->
+    <section class="section" id="notes">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <div>
+            <h2 class="section-title">Field Notes</h2>
+            <p class="section-subtitle">
+              Short engineering notes on spatial indexing, applied DSML, and distributed security pipelines.
+            </p>
+          </div>
+        </div>
+
+        <div class="notes-list" id="notes-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Alex B. (a0x8o)</strong> · <em>los pies en el suelo, y andar por las nubes</em>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/a0x8o" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/a0x8o" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://x.com/a0x8o" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+        <a href=".well-known/keybase.txt">Keybase</a>
+        <a href="hexagon.html">Hexagon Tool</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Field Note Modal Reader -->
+  <div class="modal-backdrop" id="note-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <div class="note-date" id="modal-date"></div>
+          <h3 id="modal-title"></h3>
+        </div>
+        <button class="icon-btn" id="modal-close" type="button" aria-label="Close note">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
   </div>
-  {% endfor %}
-</div>
 
-<div class="pagination">
-  {% if paginator.next_page %}
-    <a class="pagination-item older" href="{{ site.url }}/page{{paginator.next_page}}">Older</a>
-  {% else %}
-    <span class="pagination-item older">Older</span>
-  {% endif %}
-  {% if paginator.previous_page %}
-    {% if paginator.page == 2 %}
-      <a class="pagination-item newer" href="{{ site.url }}/">Newer</a>
-    {% else %}
-      <a class="pagination-item newer" href="{{ site.url }}/page{{paginator.previous_page}}">Newer</a>
-    {% endif %}
-  {% else %}
-    <span class="pagination-item newer">Newer</span>
-  {% endif %}
-</div>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>
