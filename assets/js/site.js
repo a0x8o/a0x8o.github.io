@@ -729,6 +729,44 @@
       renderInspector(hit);
     });
 
+    canvas.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        geoState.selectedItem = null;
+        geoState.hoveredItem = null;
+        renderGeo();
+        renderInspector(null);
+        return;
+      }
+      const step = (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") ? 1
+        : (e.key === "ArrowLeft" || e.key === "ArrowUp") ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+
+      let items = [];
+      let curIdx = -1;
+      if (geoState.mode === "hexbin") {
+        items = [...geoState.hexBins].sort((a, b) => b.ports.length - a.ports.length).map((b) => ({ kind: "hex", data: b }));
+        curIdx = items.findIndex((it) => geoState.selectedItem?.kind === "hex" && geoState.selectedItem.data.key === it.data.key);
+      } else if (geoState.mode === "points") {
+        const filtered = getFilteredWpi();
+        items = filtered.map((p) => ({
+          kind: "port",
+          data: p,
+          coincident: filtered.filter((q) => Math.abs(q[0] - p[0]) < 1e-4 && Math.abs(q[1] - p[1]) < 1e-4)
+        }));
+        curIdx = items.findIndex((it) => geoState.selectedItem?.kind === "port" && geoState.selectedItem.data === it.data);
+      } else if (geoState.mode === "us-ports") {
+        items = getFilteredUsPorts().map((p) => ({ kind: "us-port", data: p }));
+        curIdx = items.findIndex((it) => geoState.selectedItem?.kind === "us-port" && geoState.selectedItem.data.port_name === it.data.port_name);
+      }
+      if (!items.length) return;
+      const nextIdx = curIdx === -1 ? (step > 0 ? 0 : items.length - 1) : (curIdx + step + items.length) % items.length;
+      geoState.selectedItem = items[nextIdx];
+      geoState.hoveredItem = null;
+      renderGeo();
+      renderInspector(geoState.selectedItem);
+    });
+
     window.addEventListener("resize", () => renderGeo());
   }
 

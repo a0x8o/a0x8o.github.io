@@ -242,7 +242,7 @@
 
           <div class="geo-body">
             <div class="geo-stage">
-              <canvas id="geo-canvas" aria-label="Interactive geospatial port explorer canvas"></canvas>
+              <canvas id="geo-canvas" tabindex="0" aria-label="Interactive geospatial port explorer canvas. Use arrow keys to cycle through visible cells or ports."></canvas>
 
               <div class="geo-zoom-controls">
                 <button class="icon-btn" id="geo-zoom-in" type="button" title="Zoom in" aria-label="Zoom in">+</button>
@@ -277,7 +277,7 @@
                 </div>
               </div>
 
-              <div class="inspector-box" id="geo-inspector">
+              <div class="inspector-box" id="geo-inspector" aria-live="polite">
                 <h4>Loading datasets…</h4>
               </div>
 
