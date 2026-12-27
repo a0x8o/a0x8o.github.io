@@ -1336,6 +1336,7 @@ GROUP BY 1;</pre>
       modalDate.textContent = n.date;
       modalTitle.textContent = n.title;
       modalBody.innerHTML = n.body;
+      modalBody.querySelectorAll("pre").forEach((pre) => pre.setAttribute("tabindex", "0"));
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
       if (modalClose) modalClose.focus();
