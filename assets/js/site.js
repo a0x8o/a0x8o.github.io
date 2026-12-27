@@ -1322,30 +1322,62 @@ GROUP BY 1;</pre>
       </button>
     `).join("");
 
-    function openNote(idx) {
+    let lastFocusedEl = null;
+
+    function getModalFocusables() {
+      return [...modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+        .filter((el) => !el.disabled && el.offsetParent !== null);
+    }
+
+    function openNote(idx, triggerEl) {
       const n = NOTES[idx];
       if (!n) return;
+      lastFocusedEl = triggerEl || document.activeElement;
       modalDate.textContent = n.date;
       modalTitle.textContent = n.title;
       modalBody.innerHTML = n.body;
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
+      if (modalClose) modalClose.focus();
     }
 
     function closeNote() {
       modal.classList.remove("open");
       modal.setAttribute("aria-hidden", "true");
+      if (lastFocusedEl && typeof lastFocusedEl.focus === "function" && lastFocusedEl.isConnected) {
+        lastFocusedEl.focus();
+      }
+      lastFocusedEl = null;
     }
 
     listEl.querySelectorAll("[data-note-idx]").forEach((btn) => {
-      btn.addEventListener("click", () => openNote(Number(btn.dataset.noteIdx)));
+      btn.addEventListener("click", () => openNote(Number(btn.dataset.noteIdx), btn));
     });
     modalClose?.addEventListener("click", closeNote);
     modal.addEventListener("click", (e) => {
       if (e.target === modal) closeNote();
     });
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modal.classList.contains("open")) closeNote();
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") {
+        closeNote();
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusables = getModalFocusables();
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !modal.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !modal.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
   }
 
