@@ -329,13 +329,14 @@
       const group = item.coincident && item.coincident.length > 1 ? item.coincident : [item.data];
       const p = group[0];
       if (group.length > 1) {
+        const countries = [...new Set(group.map((pt) => pt[3]).filter(Boolean))].join(" / ");
         box.innerHTML = `
           <h4>${group.length} Ports at ${p[1].toFixed(3)}°, ${p[0].toFixed(3)}°</h4>
-          <div class="inspector-meta">${p[3]} · Coincident coordinates</div>
+          <div class="inspector-meta">${countries} · Coincident coordinates</div>
           <ul class="port-list">
             ${group.map((pt) => `
               <li>
-                <span><strong>${pt[2]}</strong> (${HARBOR_LABELS[pt[4]] || pt[4]}, ${pt[5] || "—"})</span>
+                <span><strong>${pt[2]}</strong> (${pt[3]}, ${HARBOR_LABELS[pt[4]] || pt[4]}, ${pt[5] || "—"})</span>
                 <span>Shelter: ${SHELTER_LABELS[pt[6]] || pt[6] || "—"} · ${pt[7]} ft</span>
               </li>
             `).join("")}
