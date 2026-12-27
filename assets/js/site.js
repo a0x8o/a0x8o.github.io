@@ -750,12 +750,19 @@
         curIdx = items.findIndex((it) => geoState.selectedItem?.kind === "hex" && geoState.selectedItem.data.key === it.data.key);
       } else if (geoState.mode === "points") {
         const filtered = getFilteredWpi();
-        items = filtered.map((p) => ({
+        if (!filtered.length) return;
+        curIdx = filtered.findIndex((p) => geoState.selectedItem?.kind === "port" && geoState.selectedItem.data === p);
+        const nextIdx = curIdx === -1 ? (step > 0 ? 0 : filtered.length - 1) : (curIdx + step + filtered.length) % filtered.length;
+        const p = filtered[nextIdx];
+        geoState.selectedItem = {
           kind: "port",
           data: p,
           coincident: filtered.filter((q) => Math.abs(q[0] - p[0]) < 1e-4 && Math.abs(q[1] - p[1]) < 1e-4)
-        }));
-        curIdx = items.findIndex((it) => geoState.selectedItem?.kind === "port" && geoState.selectedItem.data === it.data);
+        };
+        geoState.hoveredItem = null;
+        renderGeo();
+        renderInspector(geoState.selectedItem);
+        return;
       } else if (geoState.mode === "us-ports") {
         items = getFilteredUsPorts().map((p) => ({ kind: "us-port", data: p }));
         curIdx = items.findIndex((it) => geoState.selectedItem?.kind === "us-port" && geoState.selectedItem.data.port_name === it.data.port_name);
